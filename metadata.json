@@ -1,0 +1,6 @@
+{
+  "name": "EcoTrack",
+  "description": "An eco-friendly full-stack application to track carbon emissions, analyze transport, electricity, fuel, and waste, visualize weekly stats, and get ecological saving suggestions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

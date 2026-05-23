@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack – My Carbon Analytics & Tracker</title>
+    <!-- Tailwind Engine & Custom Application Style sheet -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- Chart.js Engine CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-[#f0f9f4]">
+
+    <!-- Mobile Navigation Top Bar -->
+    <div class="mobile-header">
+        <div class="flex items-center gap-2">
+            <span class="text-xl">🌿</span>
+            <span class="font-heading font-bold text-lg">EcoTrack</span>
+        </div>
+        <button id="btn-mobile-sidebar-toggle" class="p-2 border border-emerald-400/20 rounded-lg text-white font-bold bg-[#10b981]/20">
+            ☰ Menu
+        </button>
+    </div>
+
+    <div class="dashboard-layout">
+        
+        <!-- Left Sidebar component -->
+        <aside id="main-app-sidebar" class="sidebar">
+            <div class="sidebar-brand">
+                <span class="text-2xl">🌿</span>
+                <span class="font-heading font-extrabold tracking-tight">EcoTrack</span>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="sidebar-item active">
+                    <a href="/dashboard">
+                        <span>📊</span> Dashboard
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Foot-sidebar User display stats -->
+            <div class="sidebar-user">
+                <div class="user-info">
+                    <div id="user-avatar-text" class="user-avatar">
+                        U
+                    </div>
+                    <div class="user-details overflow-hidden">
+                        <h4 id="user-welcome-name" class="truncate">User</h4>
+                        <p id="sidebar-user-role-email" class="truncate">email@example.com</p>
+                    </div>
+                </div>
+                <button id="sidebar-logout-btn" class="w-full btn-danger text-xs justify-center py-2.5 rounded-lg font-semibold mt-2">
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Right Workspace panel -->
+        <main class="main-content">
+            
+            <!-- Dashboard Top Greeting Bar -->
+            <div class="header-bar">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Environmental Dashboard</h2>
+                    <p class="text-xs text-slate-500 mt-1">Plan, calculate, and minimize your daily carbon impact metrics.</p>
+                </div>
+                <div class="text-right hidden sm:block">
+                    <p class="text-[11px] text-slate-400 font-mono">ECOTRACK SECURE CLIENT</p>
+                </div>
+            </div>
+
+            <!-- Stats displayed Cards row -->
+            <div class="stats-grid">
+                <!-- Total footprint card -->
+                <div class="stat-card glass flex flex-col justify-between">
+                    <div>
+                        <div class="stat-header">
+                            <span>AGGREGATE CO₂ FOOTPRINT</span>
+                            <span class="text-lg">☁️</span>
+                        </div>
+                        <div id="val-total-co2" class="stat-value text-slate-800">-- kg</div>
+                    </div>
+                    <div class="stat-footer text-emerald-800">
+                        Total logged across all activities
+                    </div>
+                </div>
+
+                <!-- Eco rating score card -->
+                <div class="stat-card glass flex flex-col justify-between">
+                    <div>
+                        <div class="stat-header">
+                            <span>AVERAGE ECO SCORE</span>
+                            <span class="text-lg">🌿</span>
+                        </div>
+                        <div id="val-eco-score" class="stat-value text-emerald-600">--</div>
+                    </div>
+                    <div class="stat-footer text-slate-500">
+                        <span id="label-eco-rating" class="badge">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard bento Grid -->
+            <div class="dashboard-grid">
+                
+                <!-- CO2 Multiplier Calculator box -->
+                <div class="glass p-6 sm:p-8 flex flex-col h-full bg-white/94">
+                    <h3 class="card-title">
+                        <span>✏️</span> Log Daily Footprint Activity
+                    </h3>
+                    
+                    <!-- Nested Form tabs buttons -->
+                    <div class="form-tabs">
+                        <button type="button" class="form-tab-btn active" data-category="transport">
+                            🚗 Travel
+                        </button>
+                        <button type="button" class="form-tab-btn" data-category="electricity">
+                            💡 Electricity
+                        </button>
+                        <button type="button" class="form-tab-btn" data-category="fuel">
+                            🔥 Fuel/Gas
+                        </button>
+                        <button type="button" class="form-tab-btn" data-category="waste">
+                            🗑️ Waste
+                        </button>
+                    </div>
+
+                    <!-- Single Comprehensive form container code -->
+                    <form id="emissions-multiplier-form" class="flex-grow flex flex-col justify-between">
+                        
+                        <div class="tab-segments-wrapper">
+                            <!-- Transport Input Panel -->
+                            <div id="step-transport" class="form-step-content select-none">
+                                <p class="text-xs text-[#10b981] font-semibold mb-4 leading-relaxed">Calculate individual transport carbon emissions (distance traveled).</p>
+                                <div class="form-group">
+                                    <label for="input-distance" class="form-label">Distance Traveled (km)</label>
+                                    <input type="number" id="input-distance" class="form-control" placeholder="15" min="0" step="any" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="select-vehicle" class="form-label">Vehicle Type</label>
+                                    <select id="select-vehicle" class="form-control bg-white">
+                                        <option value="Petrol Car" selected>Petrol Car (0.192 kg CO₂/km)</option>
+                                        <option value="Diesel Car">Diesel Car (0.171 kg CO₂/km)</option>
+                                        <option value="Bike">Motorbike / Bike (0.103 kg CO₂/km)</option>
+                                        <option value="Bus">Public Bus (0.089 kg CO₂/km)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Electricity Input Panel -->
+                            <div id="step-electricity" class="form-step-content hidden">
+                                <p class="text-xs text-[#10b981] font-semibold mb-4 leading-relaxed">Input electricity utilities grid units consumed to monitor standard home base metrics.</p>
+                                <div class="form-group">
+                                    <label for="input-electricity" class="form-label">Electricity Units Consumed (kWh)</label>
+                                    <input type="number" id="input-electricity" class="form-control" placeholder="8" min="0" step="any" value="0">
+                                    <p class="text-[10px] text-slate-400 mt-2">Emission Factor: 0.82 kg CO₂ per unit</p>
+                                </div>
+                            </div>
+
+                            <!-- Fuel Input Panel -->
+                            <div id="step-fuel" class="form-step-content hidden">
+                                <p class="text-xs text-[#10b981] font-semibold mb-4 leading-relaxed">Monitor generators or boilers running on local gas/fuel (in liters).</p>
+                                <div class="form-group">
+                                    <label for="input-fuel" class="form-label">Fuel Burned (Liters)</label>
+                                    <input type="number" id="input-fuel" class="form-control" placeholder="4" min="0" step="any" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="select-fuel" class="form-label">Fuel Type</label>
+                                    <select id="select-fuel" class="form-control bg-white">
+                                        <option value="Petrol" selected>Petrol (2.31 kg CO₂/L)</option>
+                                        <option value="Diesel">Diesel (2.68 kg CO₂/L)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Waste Input Panel -->
+                            <div id="step-waste" class="form-step-content hidden">
+                                <p class="text-xs text-[#10b981] font-semibold mb-4 leading-relaxed">Calculate materials waste carbon impacts, landfills, plastics and non-recyclables.</p>
+                                <div class="form-group">
+                                    <label for="input-waste" class="form-label">Waste Discarded (kg)</label>
+                                    <input type="number" id="input-waste" class="form-control" placeholder="2.5" min="0" step="any" value="0">
+                                    <p class="text-[10px] text-slate-400 mt-2">Emission Factor: 0.50 kg CO₂ per kg discarded</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Combined Submit action trigger -->
+                        <div class="mt-8 pt-6 border-t border-slate-100 flex gap-4">
+                            <button type="submit" class="w-full btn-primary justify-center text-sm py-3.5 rounded-xl font-bold shadow-md">
+                                Save Daily Entry
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- Charts & Recommendations right panel columns -->
+                <div class="flex flex-col gap-6">
+                    <!-- Dynamic recommendations feed -->
+                    <div class="suggestions-box flex flex-col justify-between">
+                        <h4 class="font-bold text-[#065f46] text-sm flex items-center gap-2 mb-3">
+                            <span>🌱</span> Eco-Friendly Savings Suggestions
+                        </h4>
+                        <div id="suggestions-feed" class="flex flex-col gap-1.5 flex-grow">
+                            <!-- suggestions populated here via dashboard.js -->
+                            <div class="text-xs text-slate-400 italic">Computing carbon recommendations...</div>
+                        </div>
+                    </div>
+
+                    <!-- Category Pie graph -->
+                    <div class="glass p-6 bg-white/94 h-[240px] flex flex-col">
+                        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">Carbon Distribution Splitting</h4>
+                        <div class="flex-grow min-h-0 relative">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Weekly bar graph -->
+                    <div class="glass p-6 bg-white/94 h-[240px] flex flex-col">
+                        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">Recent Logged Sessions CO₂</h4>
+                        <div class="flex-grow min-h-0 relative">
+                            <canvas id="weeklyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- History Tables panels -->
+            <div class="glass table-panel bg-white/94">
+                <h3 class="card-title text-slate-800">
+                    <span>📜</span> Activity Log & Emission History
+                </h3>
+                <div class="table-container mt-4">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date Logged</th>
+                                <th>🚗 Travel CO₂</th>
+                                <th>💡 Electricity CO₂</th>
+                                <th>🔥 Boiler Fuel CO₂</th>
+                                <th>🗑️ Material Waste CO₂</th>
+                                <th>📊 Total Calculated</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-log-table-rows">
+                            <!-- Populated with rows via javascript dashboard.js -->
+                            <tr>
+                                <td colspan="6" class="text-center text-slate-400 py-6">Loading historic log records...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Application Script Module Loading -->
+    <script type="module" src="/js/api.js"></script>
+    <script type="module" src="/js/charts.js"></script>
+    <script type="module" src="/js/dashboard.js"></script>
+
+</body>
+</html>

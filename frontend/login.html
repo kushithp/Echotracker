@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack – Access Your Dashboard</title>
+    <!-- Tailwind CSS Engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-gradient-to-br from-[#f4fcf7] to-[#e6faf0] min-h-screen flex items-center justify-center p-6">
+
+    <div class="w-full max-w-md bg-white/94 backdrop-blur-xl border border-emerald-500/10 p-8 sm:p-10 rounded-2xl shadow-xl">
+        <div class="text-center mb-8">
+            <div class="inline-flex w-12 h-12 bg-emerald-500 rounded-2xl items-center justify-center text-white text-2xl font-bold shadow-md shadow-emerald-500/20 mb-4">
+                🌿
+            </div>
+            <h1 class="text-2xl font-bold text-slate-800 tracking-tight">Welcome Back</h1>
+            <p class="text-xs text-slate-500 mt-2">Sign in to track emissions and manage your Eco Score</p>
+        </div>
+
+        <!-- Submission Trigger -->
+        <form id="login-form">
+            <div class="form-group mb-5">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" id="email" class="form-control" placeholder="name@email.com" required autocomplete="email">
+            </div>
+
+            <div class="form-group mb-6">
+                <div class="flex justify-between items-center mb-1.5">
+                    <label for="password" class="form-label !mb-0">Secure Password</label>
+                </div>
+                <input type="password" id="password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="w-full btn-primary justify-center text-sm font-semibold py-3.5 mt-2 rounded-xl transition duration-200">
+                Sign In
+            </button>
+        </form>
+
+        <div class="text-center mt-6 pt-6 border-t border-slate-100">
+            <p class="text-xs text-slate-500">
+                Don't have an EcoTrack account? 
+                <a href="/signup" class="text-emerald-700 font-bold hover:underline ml-1">Create Account</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Application Script Integrations -->
+    <script type="module" src="/js/api.js"></script>
+    <script type="module" src="/js/auth.js"></script>
+
+</body>
+</html>

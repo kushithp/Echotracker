@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack – Carbon Footprint Tracker & Sustainable Analytics</title>
+    <!-- Tailwind CSS (via Tailwind CDN) & Custom Stylesheet -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-gradient-to-br from-[#f4fcf7] to-[#e6faf0] min-height-screen">
+
+    <!-- Landing Page Navbar -->
+    <header class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-[#10b981] rounded-xl flex items-center justify-center text-white text-xl font-bold shadow-md">
+                🌿
+            </div>
+            <span class="font-heading text-2xl font-bold text-[#061f14]">EcoTrack</span>
+        </div>
+        <nav class="flex items-center gap-6">
+            <a href="/login" class="text-sm font-semibold text-emerald-800 hover:text-emerald-950 transition">Log In</a>
+            <a href="/signup" class="btn-primary text-sm px-5 py-2.5">Join Free</a>
+        </nav>
+    </header>
+
+    <!-- Hero Content Panel -->
+    <section class="hero text-center max-w-4xl mx-auto px-6 py-16">
+        <div class="inline-flex items-center gap-2 bg-emerald-100/80 border border-emerald-200 text-emerald-800 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-6">
+            ⚡ Meet Your Personal Ecological Planner
+        </div>
+        <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
+            Calculate, Track & <span class="text-gradient">Minimize</span> Your Carbon Footprint
+        </h1>
+        <p class="text-lg text-slate-600 mb-10 max-w-2xl mx-auto">
+            Take proactive control of your environmental carbon impacts. Input transportation, home energy consumption, boilers, and material waste levels to gain deep insights and customized eco-saving metrics.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/signup" class="btn-primary text-base px-8 py-4">Create Your Green Account</a>
+            <a href="/login" class="btn-secondary text-base px-8 py-4 text-[#10b981]">Access Dashboard</a>
+        </div>
+    </section>
+
+    <!-- Informational Feature Pillars -->
+    <section class="max-w-6xl mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Feature card 1 -->
+            <div class="feature-card glass bg-white/80 p-8 border border-emerald-500/10 rounded-2xl shadow-sm">
+                <div class="feature-icon mb-6 w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-600 font-bold">
+                    🚗
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 mb-3">Transport Analyzer</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Compare Petrol Cars, Diesel Cars, Motorcycles, or local public Bus routes with specialized CO₂ calculations in kg.
+                </p>
+            </div>
+            <!-- Feature card 2 -->
+            <div class="feature-card glass bg-white/80 p-8 border border-emerald-500/10 rounded-2xl shadow-sm">
+                <div class="feature-icon mb-6 w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 font-bold">
+                    💡
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 mb-3">Power & Electricity</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Log grid kWh power usage and direct generator fuel burns. Formulate instant savings metrics via accurate calculations under 0.82 factors.
+                </p>
+            </div>
+            <!-- Feature card 3 -->
+            <div class="feature-card glass bg-white/80 p-8 border border-emerald-500/10 rounded-2xl shadow-sm">
+                <div class="feature-icon mb-6 w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 font-bold">
+                    📊
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 mb-3">Visual Analytics</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Generate rich dynamic ChartJS Pie/Doughnut category spreads and multi-session weekly bar charts tracking your progress.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Credit Area -->
+    <footer class="footer mt-24">
+        <p class="font-semibold text-xs text-slate-400">
+            &copy; 2026 EcoTrack Inc. Carbon footprint tracking tools aligned with clean green sustainability metrics.
+        </p>
+    </footer>
+
+</body>
+</html>

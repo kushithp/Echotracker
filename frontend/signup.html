@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack – Join the Carbon Footprint Tracker</title>
+    <!-- Tailwind CSS Boilerplate -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-gradient-to-br from-[#f4fcf7] to-[#e6faf0] min-h-screen flex items-center justify-center p-6">
+
+    <div class="w-full max-w-md bg-white/94 backdrop-blur-xl border border-emerald-500/10 p-8 sm:p-10 rounded-2xl shadow-xl">
+        <div class="text-center mb-8">
+            <div class="inline-flex w-12 h-12 bg-emerald-500 rounded-2xl items-center justify-center text-white text-2xl font-bold shadow-md shadow-emerald-500/20 mb-4">
+                🌱
+            </div>
+            <h1 class="text-2xl font-bold text-slate-800 tracking-tight">Create EcoTrack Account</h1>
+            <p class="text-xs text-slate-500 mt-2">Start analyzing metrics and generating customized saving logs</p>
+        </div>
+
+        <!-- Registration Form -->
+        <form id="signup-form">
+            <div class="form-group mb-4">
+                <label for="name" class="form-label">Full Name</label>
+                <input type="text" id="name" class="form-control" placeholder="Evelyn Green" required autocomplete="name">
+            </div>
+
+            <div class="form-group mb-4">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" id="email" class="form-control" placeholder="evelyn@example.com" required autocomplete="email">
+            </div>
+
+            <div class="form-group mb-4">
+                <label for="password" class="form-label">Secure Password</label>
+                <input type="password" id="password" class="form-control" placeholder="••••••••" required autocomplete="new-password">
+                <p class="text-[10px] text-slate-400 mt-1">Minimum 6 characters with letters and numbers</p>
+            </div>
+
+            <div class="form-group mb-6">
+                <label for="confirm-password" class="form-label">Confirm Password</label>
+                <input type="password" id="confirm-password" class="form-control" placeholder="••••••••" required autocomplete="new-password">
+            </div>
+
+            <button type="submit" class="w-full btn-primary justify-center text-sm font-semibold py-3.5 mt-2 rounded-xl transition duration-200">
+                Create Account
+            </button>
+        </form>
+
+        <div class="text-center mt-6 pt-6 border-t border-slate-100">
+            <p class="text-xs text-slate-500">
+                Already registered with EcoTrack? 
+                <a href="/login" class="text-emerald-700 font-bold hover:underline ml-1">Log In</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Script Integrations -->
+    <script type="module" src="/js/api.js"></script>
+    <script type="module" src="/js/auth.js"></script>
+
+</body>
+</html>
